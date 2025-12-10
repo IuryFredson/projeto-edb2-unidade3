@@ -4,7 +4,7 @@ Esse projeto consiste em um sistema simples de gerenciamento de arquivos em Java
 
 Link do Github: https://github.com/IuryFredson/projeto-edb2-unidade3
 
-Código do diagrama UML: Dentro do arquivo AVL-2025-12-10-230037.mmd, na pasta raiz do projeto.
+Código do diagrama UML: Dentro do arquivo diagrama.md, na pasta raiz do projeto.
 
 ## Como compilar e rodar o projeto
 
