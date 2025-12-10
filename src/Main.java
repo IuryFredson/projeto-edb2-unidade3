@@ -22,6 +22,7 @@ public class Main {
             System.out.println("4. Gerenciar Diretórios");
             System.out.println("5. Gerenciar Logs (Audit)");
             System.out.println("6. Visualizar TODAS as Árvores");
+            System.out.println("7. Teste de rotações");
             System.out.println("0. Sair");
             System.out.print("Escolha: ");
             String op = scanner.nextLine();
@@ -33,6 +34,7 @@ public class Main {
                 case "4": menuDiretorio(); break;
                 case "5": menuLog(); break;
                 case "6": visualizarTudo(); break;
+                case "7": testeRotacoes(); break;
                 case "0": return;
                 default: System.out.println("Opção inválida!");
             }
@@ -193,6 +195,37 @@ public class Main {
         System.out.println("\n>> ARVORE DE ARQUIVOS:"); arquivos.imprimir();
         System.out.println("\n>> ARVORE DE DIRETORIOS:"); diretorios.imprimir();
         System.out.println("\n>> ARVORE DE LOGS:"); logs.imprimir();
+    }
+
+    static void testeRotacoes() {
+        System.out.println("\n1. TESTE LR (Esquerda-Direita)");
+        ArvoreAVL<Usuario> testeLR = new ArvoreAVL<>();
+    
+        testeLR.inserir(new Usuario("C", "Usuario C", "")); //Raiz
+        System.out.println("Inserindo C:");
+        testeLR.imprimir();
+        testeLR.inserir(new Usuario("A", "Usuario A", "")); //Filho esquerdo
+        System.out.println("Inserindo A:");
+        testeLR.imprimir();
+        System.out.println("Inserindo B...");
+        testeLR.inserir(new Usuario("B", "Usuario B", "")); //Neto de A
+        System.out.println("\nResultado:");
+        testeLR.imprimir(); // Rot. E em A -> Rot. D em C
+
+        System.out.println("\n2. TESTE RL (Direita-Esquerda)");
+        ArvoreAVL<Usuario> testeRL = new ArvoreAVL<>();
+        testeRL.inserir(new Usuario("A", "Usuario A", "")); // Raiz
+        System.out.println("Inserindo A:");
+        testeRL.imprimir();
+        testeRL.inserir(new Usuario("C", "Usuario C", "")); // Filho direito
+        System.out.println("Inserindo C:");
+        testeRL.imprimir();
+        System.out.println("Inserindo B ..."); //Neto esquerdo C
+        testeRL.inserir(new Usuario("B", "Usuario B", ""));
+        System.out.println("\nResultado:");
+        testeRL.imprimir(); // Rot. D em C -> Rot. E em A
+
+        System.out.println("\nTeste concluído :)");
     }
 
     static void seedData() {
